@@ -1,0 +1,99 @@
+name: Public benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolution:
+    name: 20-repository resolution benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.23.x'
+          cache: true
+      - name: Build SkillWire
+        run: make build
+      - name: Prepare exact pinned repositories and run Tier 1
+        id: tier1
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          ./bin/skillwire benchmark \
+            --manifest benchmark/public-repositories.json \
+            --repos-dir "$RUNNER_TEMP/skillwire-public-20" \
+            --prepare \
+            --output benchmark/results/public-20-resolution.json \
+            | tee benchmark/results/public-20-summary.txt
+          cat benchmark/results/public-20-summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Record benchmark environment
+        if: always()
+        run: |
+          {
+            echo "skillwire=$(./bin/skillwire version)"
+            echo "go=$(go version)"
+            echo "git=$(git --version)"
+            echo "runner_os=$RUNNER_OS"
+            uname -a
+          } > benchmark/results/public-20-environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skillwire-public-20-resolution
+          path: |
+            benchmark/results/public-20-resolution.json
+            benchmark/results/public-20-summary.txt
+            benchmark/results/public-20-environment.txt
+            benchmark/public-repositories.json
+            benchmark/public-repositories.review.md
+          if-no-files-found: error
+      - name: Enforce Tier 1 benchmark result
+        if: steps.tier1.outcome == 'failure'
+        run: exit 1
+
+  execution:
+    name: Eligible execution subset
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.23.x'
+          cache: true
+      - name: Install execution prerequisites
+        run: python3 -m pip install --disable-pip-version-check uv
+      - name: Build SkillWire
+        run: make build
+      - name: Prepare exact pinned subset and run Tier 2
+        id: tier2
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          ./bin/skillwire benchmark \
+            --manifest benchmark/public-execution-subset.json \
+            --repos-dir "$RUNNER_TEMP/skillwire-public-execution" \
+            --prepare \
+            --execute \
+            --yes \
+            --allow-install \
+            --output benchmark/results/public-execution-subset.json \
+            | tee benchmark/results/public-execution-summary.txt
+          cat benchmark/results/public-execution-summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skillwire-public-execution-subset
+          path: |
+            benchmark/results/public-execution-subset.json
+            benchmark/results/public-execution-summary.txt
+            benchmark/public-execution-subset.json
+          if-no-files-found: error
+      - name: Enforce Tier 2 benchmark result
+        if: steps.tier2.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillwire.dev/schemas/v1/benchmark-result.schema.json",
+  "title": "SkillWire Benchmark Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "generatedAt",
+    "repositories",
+    "summary"
+  ],
+  "properties": {
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repositoryResult"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    }
+  },
+  "$defs": {
+    "capability": {
+      "enum": [
+        "deps.install",
+        "test.all",
+        "test.focused",
+        "lint",
+        "typecheck",
+        "build"
+      ]
+    },
+    "expectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability",
+        "component",
+        "environment",
+        "status"
+      ],
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "ci"
+          ]
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unsupported"
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "expectationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expectation",
+        "actualStatus",
+        "classification",
+        "correct",
+        "overrideRequired"
+      ],
+      "properties": {
+        "expectation": {
+          "$ref": "#/$defs/expectation"
+        },
+        "actualStatus": {
+          "enum": [
+            "",
+            "resolved",
+            "ambiguous",
+            "unsupported"
+          ]
+        },
+        "actualCommand": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification": {
+          "enum": [
+            "correct",
+            "wrong_status",
+            "wrong_command",
+            "tuple_missing"
+          ]
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "overrideRequired": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "executionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability",
+        "component",
+        "environment",
+        "classification"
+      ],
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "ci"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "verified_success",
+            "resolution_wrong",
+            "environment_missing",
+            "baseline_project_failure",
+            "dependency_installation_required",
+            "ambiguous",
+            "unsupported",
+            "execution_prohibited",
+            "input_required"
+          ]
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "durationMilliseconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "repositoryResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "url",
+        "commit",
+        "path",
+        "durationMilliseconds",
+        "discoveryResolutionMilliseconds",
+        "components",
+        "resolutionCounts"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{40}$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "durationMilliseconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "discoveryResolutionMilliseconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeToFirstUsefulCapabilityMilliseconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "components": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolutionCounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "expectations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expectationResult"
+          }
+        },
+        "executions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/executionResult"
+          }
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repositories",
+        "errors",
+        "capabilities",
+        "resolved",
+        "ambiguous",
+        "unsupported",
+        "expectations",
+        "reviewedAmbiguous",
+        "correct",
+        "reviewedResolvedExpectations",
+        "overrideRequired",
+        "timeToFirstUsefulCapabilitySamples",
+        "verifiedSuccess",
+        "executionEligible",
+        "capabilityAmbiguityRate",
+        "ambiguityRate",
+        "resolutionAccuracy",
+        "resolutionClassifications",
+        "overrideRequirementRate",
+        "timeToFirstUsefulCapabilityMeanMilliseconds",
+        "timeToFirstUsefulCapabilityP50Milliseconds",
+        "timeToFirstUsefulCapabilityP95Milliseconds",
+        "executionSuccessRate"
+      ],
+      "properties": {
+        "repositories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capabilities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ambiguous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capabilityAmbiguityRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "expectations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewedAmbiguous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ambiguityRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolutionAccuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "resolutionClassifications": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "reviewedResolvedExpectations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overrideRequired": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overrideRequirementRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "timeToFirstUsefulCapabilitySamples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeToFirstUsefulCapabilityMeanMilliseconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "timeToFirstUsefulCapabilityP50Milliseconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeToFirstUsefulCapabilityP95Milliseconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verifiedSuccess": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "executionEligible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "executionSuccessRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

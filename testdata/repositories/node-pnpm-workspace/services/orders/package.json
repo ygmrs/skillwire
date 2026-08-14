@@ -1,0 +1,11 @@
+{
+  "name": "@acme/orders",
+  "scripts": {
+    "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {"vitest": "3.0.0", "eslint": "9.0.0", "typescript": "5.9.0"}
+}

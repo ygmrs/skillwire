@@ -1,0 +1,5 @@
+{
+  "name": "@acme/admin",
+  "scripts": {"test": "vitest run", "build": "vite build"},
+  "devDependencies": {"vitest": "3.0.0"}
+}

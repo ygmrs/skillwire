@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillwire.dev/schemas/v1/overrides.schema.json",
+  "title": "SkillWire Overrides",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "overrides"],
+  "properties": {
+    "apiVersion": { "const": "skillwire.dev/v1" },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "component", "environment", "resolution"],
+        "properties": {
+          "capability": { "enum": ["deps.install", "test.all", "test.focused", "lint", "typecheck", "build"] },
+          "component": { "type": "string", "minLength": 1 },
+          "environment": { "enum": ["local", "ci"] },
+          "resolution": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["workingDirectory", "command"],
+            "properties": {
+              "workingDirectory": { "type": "string", "minLength": 1 },
+              "command": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["executable"],
+                "properties": {
+                  "executable": { "type": "string", "minLength": 1 },
+                  "arguments": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

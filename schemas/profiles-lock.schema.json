@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillwire.dev/schemas/v1/profiles-lock.schema.json",
+  "title": "SkillWire Profiles Lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "target",
+          "compatible"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "packSource",
+              "skillName"
+            ],
+            "properties": {
+              "packSource": {
+                "type": "string",
+                "minLength": 1
+              },
+              "skillName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "agentHosts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fingerprint": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "algorithm",
+                  "value"
+                ],
+                "properties": {
+                  "algorithm": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "requiredCapabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "deps.install",
+                "test.all",
+                "test.focused",
+                "lint",
+                "typecheck",
+                "build"
+              ]
+            }
+          },
+          "optionalCapabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "deps.install",
+                "test.all",
+                "test.focused",
+                "lint",
+                "typecheck",
+                "build"
+              ]
+            }
+          },
+          "compatible": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "path",
+          "fingerprint"
+        ],
+        "properties": {
+          "target": {
+            "enum": [
+              "claude",
+              "cursor",
+              "agents-md"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fingerprint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "algorithm",
+              "value"
+            ],
+            "properties": {
+              "algorithm": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

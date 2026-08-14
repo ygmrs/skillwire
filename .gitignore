@@ -1,0 +1,19 @@
+# Build outputs
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+*.zip
+coverage.txt
+
+# SkillWire local execution data
+.skillwire/runs/
+.skillwire/cache/
+.skillwire/benchmark/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,52 @@
+{
+  "apiVersion": "skillwire.dev/v1",
+  "kind": "RepositoryCapability",
+  "metadata": {
+    "id": "test.all",
+    "component": "orders-api",
+    "environment": "local"
+  },
+  "resolution": {
+    "status": "resolved",
+    "selected": {
+      "workingDirectory": "services/orders-api",
+      "command": {
+        "executable": "uv",
+        "arguments": ["run", "pytest"]
+      }
+    },
+    "authority": "active-ci-workflow"
+  },
+  "provenance": {
+    "authority": "active-ci-workflow",
+    "sources": [
+      {
+        "path": ".github/workflows/orders-ci.yml",
+        "fingerprint": {
+          "algorithm": "sha256",
+          "value": "example"
+        }
+      }
+    ]
+  },
+  "effects": {
+    "filesystem": {
+      "read": ["."],
+      "write": [".pytest_cache/"]
+    },
+    "network": {
+      "access": false
+    },
+    "spawnProcesses": true,
+    "requiresSecrets": false,
+    "externalMutation": false
+  },
+  "execution": {
+    "mode": "approval-required",
+    "backend": "local",
+    "timeoutSeconds": 120
+  },
+  "verification": {
+    "status": "unverified"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "repositories": [
+    {
+      "name": "flask",
+      "url": "https://github.com/pallets/flask",
+      "commit": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "Flask",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "sync"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "Flask",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "typer",
+      "url": "https://github.com/fastapi/typer",
+      "commit": "fe2aa0e2f9c853de378e60ca24ec3b256144decf",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "typer",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "sync"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "typer",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    }
+  ]
+}

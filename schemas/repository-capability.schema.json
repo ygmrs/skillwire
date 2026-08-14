@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillwire.dev/schemas/v1/repository-capability.schema.json",
+  "title": "SkillWire Repository Capability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "resolution",
+    "provenance",
+    "effects",
+    "execution",
+    "verification"
+  ],
+  "properties": {
+    "apiVersion": { "const": "skillwire.dev/v1" },
+    "kind": { "const": "RepositoryCapability" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "environment"],
+      "properties": {
+        "id": {
+          "enum": ["deps.install", "test.all", "test.focused", "lint", "typecheck", "build"]
+        },
+        "component": { "type": "string", "minLength": 1 },
+        "environment": { "enum": ["local", "ci"] }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "resolution": { "$ref": "#/$defs/resolution" },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authority"],
+      "properties": {
+        "authority": { "$ref": "#/$defs/authority" },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence" }
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filesystem", "network", "spawnProcesses", "requiresSecrets", "externalMutation"],
+      "properties": {
+        "filesystem": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "read": { "type": "array", "items": { "type": "string" } },
+            "write": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["access"],
+          "properties": {
+            "access": { "type": "boolean" },
+            "hosts": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "spawnProcesses": { "type": "boolean" },
+        "requiresSecrets": { "type": "boolean" },
+        "externalMutation": { "type": "boolean" }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["automatic", "approval-required", "resolve-only", "prohibited"] },
+        "backend": { "type": "string" },
+        "timeoutSeconds": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unverified", "verified", "failed", "stale"] },
+        "repositoryCommit": { "type": "string" },
+        "repositoryFingerprint": { "$ref": "#/$defs/fingerprint" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "backend": { "type": "string" },
+        "exitCode": { "type": "integer" },
+        "durationMilliseconds": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "authority": {
+      "enum": [
+        "explicit-override",
+        "active-ci-workflow",
+        "task-runner",
+        "package-script",
+        "build-configuration",
+        "documentation",
+        "convention",
+        "heuristic"
+      ]
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable"],
+      "properties": {
+        "executable": { "type": "string", "minLength": 1 },
+        "arguments": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "resolvedCommand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workingDirectory", "command"],
+      "properties": {
+        "workingDirectory": { "type": "string", "minLength": 1 },
+        "command": { "$ref": "#/$defs/command" }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resolution", "authority", "accepted", "reason"],
+      "properties": {
+        "resolution": { "$ref": "#/$defs/resolvedCommand" },
+        "authority": { "$ref": "#/$defs/authority" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "accepted": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["resolved", "ambiguous", "unsupported"] },
+        "selected": { "$ref": "#/$defs/resolvedCommand" },
+        "authority": { "$ref": "#/$defs/authority" },
+        "reason": { "type": "string" },
+        "candidates": { "type": "array", "items": { "$ref": "#/$defs/candidate" } }
+      }
+    },
+    "fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "fingerprint"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "fingerprint": { "$ref": "#/$defs/fingerprint" },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

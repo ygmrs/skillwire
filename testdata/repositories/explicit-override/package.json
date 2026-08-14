@@ -1,0 +1,10 @@
+{
+  "name": "explicit-override",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "scripts": {
+    "test": "vitest run",
+    "test:contract": "vitest run test/contract.test.ts"
+  }
+}

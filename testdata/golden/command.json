@@ -1,0 +1,7 @@
+{
+  "executable": "uv",
+  "arguments": [
+    "run",
+    "pytest"
+  ]
+}

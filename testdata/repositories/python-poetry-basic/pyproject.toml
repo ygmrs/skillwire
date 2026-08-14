@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "python-poetry-basic"
+version = "0.1.0"
+description = "SkillWire Poetry discovery fixture"
+authors = ["SkillWire Tests <tests@example.invalid>"]
+packages = [{ include = "poetry_basic" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"

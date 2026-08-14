@@ -1,0 +1,8 @@
+{
+  "name": "conflicting-ci-commands",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.ts"
+  }
+}

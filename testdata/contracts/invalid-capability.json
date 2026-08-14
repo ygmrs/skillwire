@@ -1,0 +1,32 @@
+{
+  "apiVersion": "skillwire.dev/v1",
+  "kind": "RepositoryCapability",
+  "metadata": {
+    "id": "test.all",
+    "component": "orders-api",
+    "environment": "local"
+  },
+  "resolution": {
+    "status": "resolved",
+    "selected": {
+      "workingDirectory": "../../outside",
+      "command": {
+        "executable": "",
+        "arguments": []
+      }
+    },
+    "authority": "package-script"
+  },
+  "provenance": {
+    "authority": "package-script"
+  },
+  "effects": {
+    "filesystem": {"read": [], "write": []},
+    "network": {"access": false},
+    "spawnProcesses": false,
+    "requiresSecrets": false,
+    "externalMutation": false
+  },
+  "execution": {"mode": "approval-required"},
+  "verification": {"status": "unverified"}
+}

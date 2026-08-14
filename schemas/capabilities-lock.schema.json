@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillwire.dev/schemas/v1/capabilities-lock.schema.json",
+  "title": "SkillWire Capabilities Lock",
+  "description": "Compact, normalized on-disk representation of resolved/review-relevant repository capabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "repositoryFingerprint", "capabilities"],
+  "properties": {
+    "schemaVersion": { "const": "1" },
+    "repositoryFingerprint": { "$ref": "#/$defs/fingerprint" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/fingerprint" }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/componentCapabilities" }
+    }
+  },
+  "$defs": {
+    "fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "authority": {
+      "enum": [
+        "explicit-override",
+        "active-ci-workflow",
+        "task-runner",
+        "package-script",
+        "build-configuration",
+        "documentation",
+        "convention",
+        "heuristic"
+      ]
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable"],
+      "properties": {
+        "executable": { "type": "string", "minLength": 1 },
+        "arguments": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "compactResolvedCommand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "workingDirectory": { "type": "string", "minLength": 1 },
+        "command": { "$ref": "#/$defs/command" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "description": { "type": "string" }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resolution", "authority"],
+      "properties": {
+        "resolution": { "$ref": "#/$defs/compactResolvedCommand" },
+        "authority": { "$ref": "#/$defs/authority" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unverified", "verified", "failed", "stale"] },
+        "repositoryCommit": { "type": "string" },
+        "repositoryFingerprint": { "$ref": "#/$defs/fingerprint" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "backend": { "type": "string" },
+        "exitCode": { "type": "integer" },
+        "durationMilliseconds": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "enum": ["deps.install", "test.all", "test.focused", "lint", "typecheck", "build"] },
+        "environment": { "enum": ["ci"] },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/input" }
+        },
+        "status": { "enum": ["ambiguous"] },
+        "selected": { "$ref": "#/$defs/compactResolvedCommand" },
+        "authority": { "$ref": "#/$defs/authority" },
+        "provenanceAuthority": { "$ref": "#/$defs/authority" },
+        "reason": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "candidates": { "type": "array", "items": { "$ref": "#/$defs/candidate" }, "minItems": 2 },
+        "verification": { "$ref": "#/$defs/verification" }
+      }
+    },
+    "componentCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries"],
+      "properties": {
+        "workingDirectory": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" }, "minItems": 1 }
+      }
+    }
+  }
+}

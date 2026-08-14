@@ -1,0 +1,513 @@
+{
+  "repositories": [
+    {
+      "name": "flask",
+      "url": "https://github.com/pallets/flask",
+      "commit": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "Flask",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "sync"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "Flask",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fastapi",
+      "url": "https://github.com/fastapi/fastapi",
+      "commit": "95f8322ee1dcda7ceace7b1c4f6c9915b36d748f",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "fastapi",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "sync"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "fastapi",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "httpx",
+      "url": "https://github.com/encode/httpx",
+      "commit": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "httpx",
+          "environment": "local",
+          "status": "unsupported"
+        },
+        {
+          "capability": "test.all",
+          "component": "httpx",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pydantic",
+      "url": "https://github.com/pydantic/pydantic",
+      "commit": "cf67d4b3193c3fe43ede18612ed62785eee11382",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "pydantic",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "sync"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "pydantic",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "url": "https://github.com/psf/requests",
+      "commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "requests",
+          "environment": "local",
+          "status": "unsupported"
+        },
+        {
+          "capability": "test.all",
+          "component": "requests",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "django",
+      "url": "https://github.com/django/django",
+      "commit": "fe0a859f537d4238cf49fca39073513206f83122",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "Django",
+          "environment": "local",
+          "status": "unsupported"
+        },
+        {
+          "capability": "test.all",
+          "component": "Django",
+          "environment": "local",
+          "status": "unsupported"
+        }
+      ]
+    },
+    {
+      "name": "pytest",
+      "url": "https://github.com/pytest-dev/pytest",
+      "commit": "cf470ec0bf7eb89cd97dd56df4859eae5db46447",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "pytest",
+          "environment": "local",
+          "status": "unsupported"
+        },
+        {
+          "capability": "test.all",
+          "component": "pytest",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "black",
+      "url": "https://github.com/psf/black",
+      "commit": "87928e6d6761a4a6d22250e1fee5601b3998086e",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "black",
+          "environment": "local",
+          "status": "unsupported"
+        },
+        {
+          "capability": "test.all",
+          "component": "black",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "typer",
+      "url": "https://github.com/fastapi/typer",
+      "commit": "fe2aa0e2f9c853de378e60ca24ec3b256144decf",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "typer",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "sync"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "typer",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "uv",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rich",
+      "url": "https://github.com/Textualize/rich",
+      "commit": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "rich",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "poetry",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "rich",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "poetry",
+            "run",
+            "pytest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vite",
+      "url": "https://github.com/vitejs/vite",
+      "commit": "421615865dad3ed39137d17281814fc78a41246c",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "@vitejs/vite-monorepo",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "@vitejs/vite-monorepo",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vitest",
+      "url": "https://github.com/vitest-dev/vitest",
+      "commit": "db616d227b6e0cb07a94f5d1bba262ee95db7e46",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "@vitest/monorepo",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "@vitest/monorepo",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "eslint",
+      "url": "https://github.com/eslint/eslint",
+      "commit": "c049dc3c4294da7afe3d920a1a5fdeba388f4983",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "eslint",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "npm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "eslint",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "npm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "url": "https://github.com/microsoft/TypeScript",
+      "commit": "5be33469d551655d878876faa9e30aa3b49f8ee9",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "typescript",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "npm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "typescript",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "npm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "prettier",
+      "url": "https://github.com/prettier/prettier",
+      "commit": "8f0c95057cc91d5836409466cd9d9af3bb901e84",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "prettier",
+          "environment": "local",
+          "status": "unsupported"
+        },
+        {
+          "capability": "test.all",
+          "component": "prettier",
+          "environment": "local",
+          "status": "unsupported"
+        }
+      ]
+    },
+    {
+      "name": "pnpm",
+      "url": "https://github.com/pnpm/pnpm",
+      "commit": "8adb97ed05fe0c1a3863c3ef26d2df42115bdbc0",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "monorepo-root",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "install"
+          ]
+        },
+        {
+          "capability": "lint",
+          "component": "monorepo-root",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "lint"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nextjs",
+      "url": "https://github.com/vercel/next.js",
+      "commit": "c91fd53e712bad0eb19ab6ee21d0e228bd40eeec",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "nextjs-project",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "nextjs-project",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zod",
+      "url": "https://github.com/colinhacks/zod",
+      "commit": "d05f026e9e6eae0e1e6c2efbf11c89007ca40494",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "zod",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "zod",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nestjs",
+      "url": "https://github.com/nestjs/nest",
+      "commit": "03587a112ebbbb53a6bc3875afb5a9205aa5a5f1",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "@nestjs/core",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "npm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "@nestjs/core",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "npm",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "trpc",
+      "url": "https://github.com/trpc/trpc",
+      "commit": "2713275631db358f17f2fec71a7f7e04b3db4add",
+      "expectations": [
+        {
+          "capability": "deps.install",
+          "component": "root",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "install"
+          ]
+        },
+        {
+          "capability": "test.all",
+          "component": "root",
+          "environment": "local",
+          "status": "resolved",
+          "command": [
+            "pnpm",
+            "test"
+          ]
+        }
+      ]
+    }
+  ]
+}

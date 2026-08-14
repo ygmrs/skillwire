@@ -1,0 +1,45 @@
+version: 2
+
+project_name: skillwire
+
+before:
+  hooks:
+    - go test ./...
+
+builds:
+  - id: skillwire
+    main: ./cmd/skillwire
+    binary: skillwire
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - >-
+        -s -w
+        -X github.com/ygmrs/skillwire/internal/buildinfo.Version={{.Version}}
+        -X github.com/ygmrs/skillwire/internal/buildinfo.Commit={{.Commit}}
+        -X github.com/ygmrs/skillwire/internal/buildinfo.BuildDate={{.Date}}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'

@@ -1,0 +1,6 @@
+{
+  "name": "workspace-root",
+  "private": true,
+  "scripts": {"test": "pnpm -r test", "lint": "pnpm -r lint"},
+  "devDependencies": {"typescript": "5.9.0"}
+}
